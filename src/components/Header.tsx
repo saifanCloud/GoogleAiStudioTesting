@@ -1,19 +1,47 @@
 import { Search, Bell } from "lucide-react";
 
-export default function Header() {
+interface HeaderProps {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
+export default function Header({ activeTab, setActiveTab }: HeaderProps) {
   return (
     <header className="px-6 lg:px-12 pt-10 pb-6 flex flex-col gap-8 bg-bg sticky top-0 z-40 border-b border-dark/5">
       <div className="max-w-7xl mx-auto w-full flex justify-between items-center">
         <div className="flex items-center gap-12">
-          <h1 className="font-sans text-4xl lg:text-5xl font-black italic tracking-tighter text-primary cursor-pointer">
+          <h1 
+            onClick={() => setActiveTab("home")}
+            className="font-sans text-4xl lg:text-5xl font-black italic tracking-tighter text-primary cursor-pointer select-none"
+          >
             CRAVE.
           </h1>
           
           <nav className="hidden lg:flex items-center gap-8 text-xs font-black uppercase tracking-[0.2em] text-dark/40">
-            <a href="#" className="text-dark border-b-2 border-primary pb-1">Discover</a>
-            <a href="#" className="hover:text-dark transition-colors">My Pantry</a>
-            <a href="#" className="hover:text-dark transition-colors">Community</a>
-            <a href="#" className="hover:text-dark transition-colors">Masterclass</a>
+            <button 
+              onClick={() => setActiveTab("home")}
+              className={`pb-1 transition-all ${activeTab === "home" ? "text-dark border-b-2 border-primary" : "hover:text-dark"}`}
+            >
+              Discover
+            </button>
+            <button 
+              onClick={() => setActiveTab("favorites")}
+              className={`pb-1 transition-all ${activeTab === "favorites" ? "text-dark border-b-2 border-primary" : "hover:text-dark"}`}
+            >
+              My Vault
+            </button>
+            <button 
+              onClick={() => setActiveTab("video")}
+              className={`pb-1 transition-all ${activeTab === "video" ? "text-dark border-b-2 border-primary" : "hover:text-dark"}`}
+            >
+              Masterclass
+            </button>
+            <button 
+              onClick={() => setActiveTab("profile")}
+              className={`pb-1 transition-all ${activeTab === "profile" ? "text-dark border-b-2 border-primary" : "hover:text-dark"}`}
+            >
+              Profile
+            </button>
           </nav>
         </div>
 
@@ -25,14 +53,18 @@ export default function Header() {
             <input
               type="text"
               placeholder="Search ingredients..."
-              className="bg-white border-2 border-dark rounded-full pl-12 pr-6 py-2.5 w-64 text-xs font-bold placeholder:text-dark/30 focus:ring-4 focus:ring-primary/10 transition-all outline-none"
+              onClick={() => setActiveTab("search")}
+              className="bg-white border-2 border-dark rounded-full pl-12 pr-6 py-2.5 w-64 text-xs font-bold placeholder:text-dark/30 focus:ring-4 focus:ring-primary/10 transition-all outline-none cursor-pointer"
             />
           </div>
           
           <button className="w-12 h-12 rounded-full bg-white flex items-center justify-center border-2 border-dark shadow-sm hover:shadow-brutalist transition-all active:scale-95">
             <Bell size={20} className="text-dark" />
           </button>
-          <div className="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white font-bold text-sm shadow-brutalist">
+          <div 
+            onClick={() => setActiveTab("profile")}
+            className="w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white font-bold text-sm shadow-brutalist cursor-pointer hover:scale-105 transition-transform"
+          >
             US
           </div>
         </div>
