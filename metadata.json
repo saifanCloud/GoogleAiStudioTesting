@@ -1,0 +1,6 @@
+{
+  "name": "YumZ",
+  "description": "The ultimate social recipe app for Gen Z and Millennials. Discover trending dishes, watch short-form cooking tutorials, and master your kitchen with an interactive, scroll-stopping experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
